@@ -1,0 +1,162 @@
+{
+ "slug": "linkedin",
+ "name": "LinkedIn",
+ "website": "https://www.linkedin.com/developers/",
+ "headline": "Sign in and post-as-member are self-serve. Everything else (ads, sales, talent, most data) needs LinkedIn to approve you, with no published time.",
+ "time_and_effort": {
+  "setup": "About 20 minutes for the app and a self-serve product (my estimate, unverified).",
+  "approval": "Open permissions: none. Partner or approved products: not published, expect weeks to months (my estimate, unverified).",
+  "ongoing": "Your available scopes depend on which products your app has. Add products from the Products tab."
+ },
+ "tiers": [
+  {
+   "name": "Open permissions",
+   "level": 2,
+   "note": "profile, email, w_member_social via self-serve products."
+  },
+  {
+   "name": "Approval-only products (e.g. Advertising API)",
+   "level": 4,
+   "note": "Apply in the Developer Portal."
+  },
+  {
+   "name": "Partner programs (e.g. Sales Navigator SNAP)",
+   "level": 5,
+   "note": "Apply to become a partner."
+  }
+ ],
+ "steps": [
+  {
+   "text": "Create an app in the LinkedIn Developer Portal.",
+   "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+  },
+  {
+   "text": "On the app's Products tab add 'Sign in with LinkedIn using OpenID Connect' and/or 'Share on LinkedIn'. Both are self-serve.",
+   "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+  },
+  {
+   "text": "Add an HTTPS redirect (callback) URL in the app's Auth tab.",
+   "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow"
+  },
+  {
+   "text": "For anything beyond open permissions, request the product or partner program and wait for LinkedIn.",
+   "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+  }
+ ],
+ "requirements": [
+  {
+   "text": "The scopes you can request depend on the products your app has. The Auth tab shows what is currently available.",
+   "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow"
+  },
+  {
+   "text": "The redirect_uri must match one of the Redirect URLs in the app configuration.",
+   "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow"
+  },
+  {
+   "text": "Most permissions and partner programs require explicit approval from LinkedIn. Open Permissions are the only ones available to all developers.",
+   "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+  }
+ ],
+ "blockers": [
+  {
+   "blocker": "You need member data beyond profile, email and posting",
+   "what_to_do": "Identify which partner program covers it (Marketing, Sales Navigator SNAP, Talent, Learning). Apply early and build a fallback with the open scopes.",
+   "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+  },
+  {
+   "blocker": "Audiences permissions",
+   "what_to_do": "Only after becoming an approved Advertising API partner. Contact support or a partner rep.",
+   "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+  }
+ ],
+ "composio": {
+  "managed": true,
+  "url": "https://docs.composio.dev/toolkits/managed-auth",
+  "note": "LinkedIn is on Composio's managed-OAuth list. Check which scopes Composio's app covers before relying on it for anything gated."
+ },
+ "tested": [
+  {
+   "what": "GET the authorize URL with a made-up client id",
+   "result": "LinkedIn answered 'The passed in client_id is invalid'. Endpoint live and checks the client.",
+   "date": "2026-12-05"
+  },
+  {
+   "what": "POST to the accessToken endpoint with made-up values",
+   "result": "Returned 'authorization code not found'. Live, but it did not reject the client first.",
+   "date": "2026-12-05"
+  }
+ ],
+ "unverified": [
+  "Any approval timeline. LinkedIn does not publish one in the pages read.",
+  "Whether Share on LinkedIn needs extra review for some app types. The docs call it self-serve.",
+  "Anything about Talent, Learning and Compliance programs beyond their existence."
+ ],
+ "sources": [
+  "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+  "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow"
+ ],
+ "difficulty": {
+  "level": 5,
+  "label": "Gated",
+  "meaning": "Access is granted by the provider (partner program, invitation or sales).",
+  "reasons": [
+   "Open permissions are limited to Sign in with LinkedIn (OIDC) and Share on LinkedIn.",
+   "Marketing needs approval of the Advertising API product, Sales needs SNAP partner approval, and other areas go through partner programs.",
+   "LinkedIn publishes no approval time in the pages read."
+  ],
+  "confidence": "medium: read from LinkedIn docs and probed live, no real app created"
+ },
+ "generated": false,
+ "checked_on": "2026-12-05",
+ "agent_can": [
+  "Read the provider docs and re-check them before you submit.",
+  "Draft the app name, description, redirect URIs, scope list and one-line scope justifications.",
+  "Draft the privacy policy and homepage copy the provider asks for.",
+  "Probe the public authorize and token endpoints to confirm they are live (no credentials).",
+  "Track review status you paste in and draft replies to reviewer questions."
+ ],
+ "you_do": [
+  "Sign in to the provider developer account (identity, terms, MFA, CAPTCHA).",
+  "Click Submit on forms and review requests under your name or company.",
+  "Host the public privacy policy, homepage and support page on a domain you own.",
+  "Record any demo video the reviewer asks for.",
+  "Pay any fee, and answer reviewer email."
+ ],
+ "metrics": {
+  "T": [
+   0,
+   1,
+   60
+  ],
+  "E": 1,
+  "review": true,
+  "assessment": false,
+  "free": true,
+  "agent": 0.5,
+  "tier": "A"
+ },
+ "alternatives": [
+  {
+   "name": "Open permissions only (sign in, share)",
+   "T": 0,
+   "E": 1,
+   "R": 0.05,
+   "C": 0.3,
+   "U": 0.9,
+   "K": 0.05,
+   "conf": 0.7,
+   "note": "Self-serve (LinkedIn docs)."
+  },
+  {
+   "name": "Approved product or partner program",
+   "T": 60,
+   "E": 20,
+   "R": 0.6,
+   "C": 0.9,
+   "U": 0.9,
+   "K": 0.3,
+   "conf": 0.2,
+   "note": "No approval time published. T is a placeholder guess; confidence is low on purpose."
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "connector_guides",
+  "version": "1.0.0",
+  "description": "Sourced guides for creating and getting OAuth apps approved",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test tests/generator.test.js"
+  },
+  "dependencies": {
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "private": true,
+  "type": "module"
+}

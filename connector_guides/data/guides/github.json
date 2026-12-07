@@ -1,0 +1,162 @@
+{
+ "slug": "github",
+ "name": "GitHub",
+ "website": "https://github.com",
+ "headline": "Register in about ten minutes and use it right away. No review step in the docs.",
+ "time_and_effort": {
+  "setup": "About 10 minutes (my estimate, unverified).",
+  "approval": "None described for OAuth apps. Per-organization approval can add days on the customer side (time not published).",
+  "ongoing": "Token expiry handling. Expiring user tokens become mandatory for new apps from January 5, 2027."
+ },
+ "tiers": [
+  {
+   "name": "OAuth app",
+   "level": 1,
+   "note": "Acts only on behalf of a user. Broad scopes such as repo."
+  },
+  {
+   "name": "GitHub App",
+   "level": 1,
+   "note": "GitHub recommends this instead. Fine-grained permissions and installation tokens. Not covered in this guide."
+  }
+ ],
+ "steps": [
+  {
+   "text": "Settings, then Developer settings, then OAuth apps, then New OAuth App.",
+   "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+  },
+  {
+   "text": "Fill Application name, Homepage URL and Authorization callback URL. Up to 10 callback URLs.",
+   "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+  },
+  {
+   "text": "Leave Expire user access tokens on if offered. Tick Enable Device Flow only if you need it.",
+   "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+  },
+  {
+   "text": "Register application, then copy the client ID and generate a client secret.",
+   "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+  }
+ ],
+ "requirements": [
+  {
+   "text": "Only use information you consider public in the app. The page is visible to users.",
+   "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+  },
+  {
+   "text": "A user or organization can own up to 100 OAuth apps.",
+   "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+  },
+  {
+   "text": "Scopes are requested at authorize time. With no scope you only get read access to public information.",
+   "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps"
+  }
+ ],
+ "blockers": [
+  {
+   "blocker": "Customer organization has OAuth app access restrictions",
+   "what_to_do": "The user can request that an org owner approve your app. Tell customers this in your onboarding. Consider a GitHub App if you need org-level installs.",
+   "source": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps"
+  },
+  {
+   "blocker": "SAML SSO organizations need an active SAML session when the user authorizes",
+   "what_to_do": "Show a clear error and tell the user to start a SAML session, or revoke and re-authorize.",
+   "source": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps"
+  },
+  {
+   "blocker": "Account flagged",
+   "what_to_do": "GitHub says a flagged account cannot authorize third-party apps. The user must resolve it with GitHub support.",
+   "source": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps"
+  }
+ ],
+ "composio": {
+  "managed": true,
+  "url": "https://docs.composio.dev/toolkits/managed-auth",
+  "note": "GitHub is on Composio's managed-OAuth list, so you can start without registering anything and register your own app later for branding."
+ },
+ "tested": [
+  {
+   "what": "POST to the token endpoint with a made-up client and code",
+   "result": "Returned HTTP body {\"error\":\"Not Found\"}. Live, but I could not read client validation from it.",
+   "date": "2026-12-05"
+  },
+  {
+   "what": "GET the authorize URL with a made-up client id",
+   "result": "Redirected to the GitHub sign-in page. Client validation not observed.",
+   "date": "2026-12-05"
+  }
+ ],
+ "unverified": [
+  "Real setup time. I did not register an app, that needs a signed-in GitHub account.",
+  "How long an organization admin takes to approve. No time is published in the pages read.",
+  "Whether the Developer settings path is unchanged in the current UI. I read the docs, I did not click through."
+ ],
+ "sources": [
+  "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+  "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+  "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps"
+ ],
+ "difficulty": {
+  "level": 1,
+  "label": "Instant",
+  "meaning": "Self-serve. Create the app and use it. No review.",
+  "reasons": [
+   "The creation page is a form with no submit-for-review step.",
+   "Organizations can restrict OAuth apps, so a customer's org admin may have to approve you. That is the customer's gate, not GitHub's."
+  ],
+  "confidence": "medium: read from GitHub docs and probed live, no real app created"
+ },
+ "generated": false,
+ "checked_on": "2026-12-05",
+ "agent_can": [
+  "Read the provider docs and re-check them before you submit.",
+  "Draft the app name, description, redirect URIs, scope list and one-line scope justifications.",
+  "Draft the privacy policy and homepage copy the provider asks for.",
+  "Probe the public authorize and token endpoints to confirm they are live (no credentials).",
+  "Track review status you paste in and draft replies to reviewer questions."
+ ],
+ "you_do": [
+  "Sign in to the provider developer account (identity, terms, MFA, CAPTCHA).",
+  "Click Submit on forms and review requests under your name or company.",
+  "Host the public privacy policy, homepage and support page on a domain you own.",
+  "Record any demo video the reviewer asks for.",
+  "Pay any fee, and answer reviewer email."
+ ],
+ "metrics": {
+  "T": [
+   0,
+   0,
+   1
+  ],
+  "E": 0.3,
+  "review": false,
+  "assessment": false,
+  "free": true,
+  "agent": 0.6,
+  "tier": "A"
+ },
+ "alternatives": [
+  {
+   "name": "OAuth app",
+   "T": 0,
+   "E": 0.3,
+   "R": 0.1,
+   "C": 0.8,
+   "U": 0.7,
+   "K": 0.1,
+   "conf": 0.7,
+   "note": "Instant. Customer orgs with OAuth restrictions may need owner approval."
+  },
+  {
+   "name": "GitHub App",
+   "T": 0,
+   "E": 2,
+   "R": 0.05,
+   "C": 0.9,
+   "U": 0.9,
+   "K": 0.1,
+   "conf": 0.5,
+   "note": "GitHub recommends it: fine-grained permissions. Not researched in depth here; E is an estimate."
+  }
+ ]
+}
