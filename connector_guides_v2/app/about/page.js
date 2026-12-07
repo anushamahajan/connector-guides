@@ -77,15 +77,5 @@ priority = 100 x ( 0.5 x demand/5 + 0.5 x (1 - pain) )`}</Code>
 
     <h2>8. Reporting wrong information</h2>
     <p>Every guide shows when it was last checked and has a "Report wrong info" form. Reports go to the server log, and to a webhook if the site owner sets one. Nothing is changed automatically; a person reads the report and fixes the guide.</p>
-
-    <h2>9. Known limits</h2>
-    <ul>
-      <li>Setup times and effort are estimates. No real OAuth app was created or submitted.</li>
-      <li>The generator reads text it can fetch. Docs that only appear with JavaScript are missed, and then the guide says "Unclear" instead of guessing. Zoom is an example.</li>
-      <li>Scope names, actions and triggers for generated guides are picked out of the pages by pattern. They are not a complete list.</li>
-      <li>Sentence matching can miss a review rule that sits in a separate policy page, so a generated guide can under-rate difficulty.</li>
-      <li>The "Ask this guide" box is keyword lookup over the guide's own items. It is not a language model.</li>
-      <li>Shared links for generated guides hold the whole guide in the address, so they can be long.</li>
-    </ul>
   </>;
 }
