@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { kpisForHandChecked } from './kpis.js';
+import { domainOf } from './domain.js';
 const dir = path.join(process.cwd(), 'data', 'guides');
 export function allGuides() {
   return fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')))
@@ -25,7 +26,7 @@ export function cardOf(g) {
   const priority = pain == null ? null : Math.round(100 * (0.5 * (demand / 5) + 0.5 * (1 - pain)));
   return {
     demand, demand_known: g.slug in DEMAND, priority,
-    slug: g.slug, name: g.name, tier: g.tier, headline: g.headline, category: g.category || 'Other', auth_type: g.auth_type || 'Unknown',
+    domain: domainOf(g), slug: g.slug, name: g.name, tier: g.tier, headline: g.headline, category: g.category || 'Other', auth_type: g.auth_type || 'Unknown',
     level: g.difficulty?.level || 0, label: g.difficulty?.label || 'Unclear', review: m.review ?? null, free: m.free ?? null,
     setup: mid(m.setup_min), wait, effort: m.E ?? m.effort_h ?? null, agent: m.agent ?? null,
   };
