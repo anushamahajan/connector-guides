@@ -1,6 +1,6 @@
 # OAuth Path
 
-Live site: https://connectorguides.vercel.app
+Live site: https://connector-guides.vercel.app
 
 A web app that answers one question for a developer building connectors to other apps: how hard is it to get an OAuth app working and approved for a given product, how long will it take, and who has to do what.
 
