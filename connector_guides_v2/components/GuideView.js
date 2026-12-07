@@ -49,7 +49,7 @@ export default function GuideView({ g, share, openAll }) {
     ...g.unverified.map(u => ({ kind: 'unv', text: 'Not found: ' + u, tag: 'b-none', label: 'Not found' })),
   ];
   return <>
-    <div className="checked"><span>Last checked: <b>{g.checked_at || 'unknown'}</b></span><span className="small mut">{g.tier === 'A' ? 'Read by hand against the provider docs.' : 'Generated live from the provider docs on that date.'} Docs change, so re-check before you rely on this.</span></div>
+    <p className="small mut" style={{ marginTop: 14 }}>{g.tier === 'A' ? 'Read by hand against the provider docs.' : 'Generated live from the provider docs.'} Docs change, so re-check before you rely on this.</p>
     <div className="herotitle"><span className="hid"><Logo domain={domainOf(g)} name={g.name} size={44} /><h1>{g.name}</h1></span><span className={'verdict'}>{d.label}{d.level ? ` \u00b7 ${d.level}/5` : ''}</span></div>
     <div className="herotags"><span className="chip2 b-none">{g.category}</span><span className="chip2 b-none">{g.auth_type}</span><span className="chip2 b-none">{g.tier === 'A' ? 'Checked by hand' : 'Generated live'}</span></div>
     <div className="herocards">
