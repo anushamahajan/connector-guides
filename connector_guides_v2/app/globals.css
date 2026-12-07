@@ -1,7 +1,7 @@
 :root{--ink:#1c1b18;--mut:#69655b;--line:#e4dfd3;--bg:#faf8f3;--card:#fff;--g:#1f7a4d;--y:#a86a0a;--r:#b42318;--acc:#1c1b18}
 *{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
 .wrap{max-width:900px;margin:0 auto;padding:0 18px}main.wrap{padding-bottom:70px}
-.top{border-bottom:1px solid var(--line);background:var(--bg)}.top .wrap{display:flex;justify-content:space-between;align-items:center;height:54px}
+.top{position:relative;border-bottom:1px solid var(--line);background:var(--bg)}.top .wrap{display:flex;justify-content:space-between;align-items:center;height:54px}
 .brand{font-weight:700;text-decoration:none;color:var(--ink)}nav a{margin-left:18px;color:var(--mut);text-decoration:none}nav a:hover{color:var(--ink)}
 h1{font-size:30px;line-height:1.15;margin:.6em 0 .3em}h2{font-size:20px;margin:1.9em 0 .5em}h3{margin:.2em 0}a{color:#1a56db}
 .mut{color:var(--mut)}.small{font-size:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
@@ -90,3 +90,8 @@ abbr.gl{text-decoration:underline dotted;cursor:help;text-underline-offset:3px}
 .cardhead{display:flex;align-items:center;gap:14px;margin:14px 0 8px}.cardhead h3{margin:0;font-size:22px}
 .logo{object-fit:contain;background:#fff;border:1px solid var(--line)}.logo-fb{display:inline-flex;align-items:center;justify-content:center;font-weight:800}
 .hid{display:flex;align-items:center;gap:14px}
+
+.top .wrap{flex-wrap:wrap;height:auto;min-height:54px}.top nav{display:flex;align-items:center;gap:14px}
+.navslot{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;padding-bottom:10px}.navslot:empty{display:none}.navchecked{font-size:13px;color:var(--mut);margin-right:auto}.navchecked b{color:var(--ink,#1c1a16)}
+.navbtn{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer}.navbtn.warn{color:#8a1c1c;border-color:#f3b4b4;background:#fff7f7}
+.reportpanel{position:absolute;right:max(16px,calc((100vw - 864px)/2));top:100%;z-index:20;width:min(420px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 12px 32px rgba(0,0,0,.18)}
