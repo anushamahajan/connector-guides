@@ -1,14 +1,20 @@
-# connector_guides
+# OAuth Path
 
-A web app that answers: how hard is it to get an OAuth app working and approved for a given product, how long will it take, and who has to do what.
+Live site: https://connectorguides.vercel.app
 
-- Library of guides with filters (category, auth type, difficulty, review, cost, setup time, approval wait, agent share) and sorts (easiest, fastest approval, least effort, highest priority).
-- Each guide: what the app is, what setup means in plain words, a verdict, big setup-time / approval-wait / effort numbers, five more KPI cards, auth details (credentials and scopes), setup steps, connector actions and triggers, blockers, FAQs, known unknowns, a plain-words glossary, sources, last-checked date, Markdown export, Save as PDF, and a "Report wrong info" form.
-- Alternatives: similar apps for the same job. Click one to research it live and compare setup time, approval wait, effort, difficulty, review, cost, agent share and best outcome.
-- Type any app into the search bar: the server researches it live and returns a guide.
-- "How it works" page: sources, labels, every formula.
+A web app that answers one question for a developer building connectors to other apps: how hard is it to get an OAuth app working and approved for a given product, how long will it take, and who has to do what.
 
-## Run
+## What it does
+
+- **Library.** Cards for each app with a difficulty rating, a logo, plain tags (Fast setup, No review, Free, Review needed, Hard approval, Agent-friendly and more) and quick filters. You can also filter by category, auth type, difficulty, review, cost, setup time and approval wait, and sort by easiest, fastest approval, least effort or highest priority.
+- **Guide page.** What the app is, what setup means in plain words, a verdict, setup time, approval wait and effort, extra number cards, login details (credentials and permissions), setup steps, actions and triggers, common blockers, FAQs, things I could not find, a glossary, and sources. Export Markdown, Save as PDF, Report wrong info and the last-checked date sit in the top bar of each guide.
+- **Any app.** Type an app name or website in the search box and the server reads its public docs and builds a guide.
+- **Alternatives.** Similar apps for the same job. Click one to research it and compare it side by side.
+- **How it works.** The sources, the labels and every rule behind the numbers, in plain words.
+
+Every number says where it came from: official docs, community reports, a live test, my estimate, or not found.
+
+## Run it
 
 ```
 npm install
@@ -19,36 +25,33 @@ npm run build && npm start
 
 ## Deploy to Vercel
 
-Import the repo as a Next.js project. No environment variable is required. Optional:
+This repo keeps the app in the `connector_guides_v2` folder. Import the repo as a Next.js project and set **Root Directory** to `connector_guides_v2`. No environment variable is needed. Optional ones:
 
 | Variable | Use |
 |---|---|
-| `BRAVE_API_KEY` or `TAVILY_API_KEY` | adds general web search to live research |
-| `LLM_API_KEY` | adds a plain-language summary drafted from the quoted evidence |
-| `REPORT_WEBHOOK_URL` | forwards "Report wrong info" submissions (otherwise they go to the server log) |
+| `BRAVE_API_KEY` or `TAVILY_API_KEY` | adds general web search when researching an app |
+| `LLM_API_KEY` | adds a short plain-language summary written from the quoted evidence |
+| `REPORT_WEBHOOK_URL` | forwards "Report wrong info" messages (otherwise they go to the server log) |
 
 No credentials are stored in this repo.
 
-## How a live guide is made
+## How a guide for a typed app is made
 
-1. Find the official site through Wikipedia and Wikidata (with a retry), or use a curated docs host for well-known apps.
-2. Crawl likely developer-docs pages and the review, publishing and partner pages they link to.
-3. Search community sources: Stack Overflow, Hacker News, GitHub issues.
-4. Pick out review rules, durations, requirements, scopes, actions and triggers by pattern.
-5. Compute the numbers by the rules on the How it works page. Each card says whether its basis is official docs, community reports, a live test, my estimate, or not found.
+1. Find the official site, or use a known docs address for well-known apps.
+2. Read the developer docs and the review, publishing and partner pages they link to.
+3. Read community posts (Stack Overflow, Hacker News, GitHub issues).
+4. Pick out review rules, waiting times, requirements, permissions, actions and triggers by matching sentences.
+5. Work out the numbers with the rules on the How it works page.
 
 ## Source order
 
-1. Official docs. 2. User reports of mistakes. 3. Forums and timelines for approval waits.
+1. Official docs. 2. People's reports of mistakes. 3. Forums and timelines, for approval waits.
 
-## Status: tested vs not tested
+## Good to know
 
-Tested locally: unit tests (8 pass), production build, live generation for Google Meet, Asana, Trello, Discord, Linear, Airtable, Zoom, Microsoft Teams, Google Chat; comparison table; library filters; screenshots.
-
-Not tested or known limits:
-- Behaviour on Vercel (outbound requests, the 60 second function limit, IP blocking by providers).
-- Docs that render only with JavaScript are missed. The guide then says "Unclear" (the live guides for some apps may do this).
-- Scopes, actions and triggers for generated guides are matched by pattern and are not complete.
-- Alternatives come from a built-in list of well-known apps per category, not live discovery.
-- Setup time, effort, typical wait and demand scores are estimates.
-- "Ask this guide" is keyword lookup, not a language model.
+- Setup time, effort, typical wait and demand are estimates.
+- Docs that only appear with JavaScript are missed, and the guide then says "Unclear".
+- Permissions, actions and triggers in generated guides are matched by pattern and are not a complete list.
+- Similar apps come from a built-in list, not a live search.
+- The "Ask this guide" box is keyword lookup, not a chatbot.
+- Tested: unit tests (8 pass), production build, and generated guides for a range of apps. Not tested: behaviour on Vercel under load (outbound requests, the 60 second function limit, sites that block servers).
