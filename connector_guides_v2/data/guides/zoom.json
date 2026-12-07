@@ -1,0 +1,475 @@
+{
+ "slug": "zoom",
+ "name": "Zoom",
+ "website": "https://zoom.com",
+ "generated": true,
+ "tier": "B",
+ "about": "Zoom Communications, Inc. is an American communications technology company headquartered in San Jose, California, United States.",
+ "about_source": "https://en.wikipedia.org/wiki/Zoom_Communications",
+ "setup_kind": "You register an app in Zoom's developer console, choose the permissions it needs, and connect it through a login and consent screen (OAuth 2.0). The docs mention a review that can take up to 7 days.",
+ "verdict_why": "Docs mention review, verification or approval.",
+ "category": "Video meetings",
+ "auth_type": "OAuth 2.0",
+ "peers": [
+  "Google Meet",
+  "Microsoft Teams",
+  "Webex"
+ ],
+ "auth": {
+  "type": "OAuth 2.0 (the docs also mention an API key or token)",
+  "summary": "The user is sent to the provider to approve what your app can do. The provider returns a code, and your server swaps it for an access token.",
+  "source": "https://developers.zoom.us/docs/integrations/oauth/",
+  "credentials": [
+   {
+    "name": "Client ID",
+    "means": "Public ID of your app. Goes in the authorize link.",
+    "where": "Developer console, your app",
+    "secret": false,
+    "source": "https://developers.zoom.us/docs/integrations/oauth/"
+   },
+   {
+    "name": "Client secret",
+    "means": "Private password for your app. Keep it on your server.",
+    "where": "Developer console, your app",
+    "secret": true,
+    "source": "https://developers.zoom.us/docs/integrations/oauth/"
+   },
+   {
+    "name": "Redirect URL",
+    "means": "Where the provider sends the user after they approve. Must match what you registered.",
+    "where": "Developer console, your app",
+    "secret": false,
+    "source": "https://developers.zoom.us/docs/integrations/oauth/"
+   },
+   {
+    "name": "API key or token",
+    "means": "A key you create and send with each request, for apps that do not use OAuth.",
+    "where": "Developer console or account settings",
+    "secret": true,
+    "source": "https://developers.zoom.us/docs/api/marketplace/"
+   }
+  ],
+  "scopes": [
+   {
+    "name": "marketplace_app:read:admin",
+    "means": "Lets your app read marketplace_app across an account (admin level).",
+    "needed_for": "",
+    "source": "https://developers.zoom.us/docs/api/marketplace/"
+   },
+   {
+    "name": "marketplace_app:write:admin",
+    "means": "Lets your app create or change marketplace_app across an account (admin level).",
+    "needed_for": "",
+    "source": "https://developers.zoom.us/docs/api/marketplace/"
+   },
+   {
+    "name": "marketplace_app:read",
+    "means": "Lets your app read marketplace_app.",
+    "needed_for": "",
+    "source": "https://developers.zoom.us/docs/api/marketplace/"
+   },
+   {
+    "name": "user:read:user",
+    "means": "Lets your app read user user.",
+    "needed_for": "",
+    "source": "https://developers.zoom.us/docs/integrations/oauth/"
+   },
+   {
+    "name": "marketplace:read:app_request:admin",
+    "means": "Lets your app read marketplace app_request across an account (admin level).",
+    "needed_for": "",
+    "source": "https://developers.zoom.us/docs/api/marketplace/"
+   },
+   {
+    "name": "marketplace_app:write",
+    "means": "Lets your app create or change marketplace_app.",
+    "needed_for": "",
+    "source": "https://developers.zoom.us/docs/api/marketplace/"
+   },
+   {
+    "name": "marketplace:write:app",
+    "means": "Lets your app create or change marketplace app.",
+    "needed_for": "",
+    "source": "https://developers.zoom.us/docs/api/marketplace/"
+   },
+   {
+    "name": "marketplace:read:app",
+    "means": "Lets your app read marketplace app.",
+    "needed_for": "",
+    "source": "https://developers.zoom.us/docs/api/marketplace/"
+   }
+  ],
+  "note": "Scope names were picked out of the docs automatically by frequency near the word \"scope\". Check them against the source before you rely on them."
+ },
+ "tools": [
+  {
+   "name": "Get webhook logs",
+   "means": "Gets webhook logs.",
+   "scope": "see source",
+   "limit": "",
+   "source": "https://developers.zoom.us/docs/api/marketplace/#tag/app/GET/marketplace/apps/{appId}/webhook_logs"
+  }
+ ],
+ "triggers": [
+  {
+   "name": "app.authorization_request_created",
+   "means": "Fires when an app authorization request is created.",
+   "scope": "webhook or event subscription",
+   "source": "https://developers.zoom.us/docs/api/marketplace/events/"
+  },
+  {
+   "name": "session.started",
+   "means": "Fires when a session is started.",
+   "scope": "webhook or event subscription",
+   "source": "https://developers.zoom.us/docs/api/marketplace/events/"
+  },
+  {
+   "name": "meeting.started",
+   "means": "Fires when a meeting is started.",
+   "scope": "webhook or event subscription",
+   "source": "https://developers.zoom.us/docs/api/marketplace/events/"
+  },
+  {
+   "name": "meeting.created",
+   "means": "Fires when a meeting is created.",
+   "scope": "webhook or event subscription",
+   "source": "https://developers.zoom.us/docs/api/marketplace/events/"
+  },
+  {
+   "name": "meeting.participant_joined",
+   "means": "Fires when a meeting participant is joined.",
+   "scope": "webhook or event subscription",
+   "source": "https://developers.zoom.us/docs/api/marketplace/events/"
+  },
+  {
+   "name": "recording.completed",
+   "means": "Fires when a recording is completed.",
+   "scope": "webhook or event subscription",
+   "source": "https://developers.zoom.us/docs/api/marketplace/events/"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Does Zoom review my OAuth app?",
+   "a": "The docs say: \"If you had selected Activate my app immediately after it is approved , the updated app is available on the Marketplace immediately after it is approved.\"",
+   "source": "https://developers.zoom.us/docs/distribute/published-apps/updating/",
+   "basis": "docs"
+  },
+  {
+   "q": "How long does approval take?",
+   "a": "Docs say: \"Review time may take up to 5 business days.\". Typical is the midpoint of the range found, a guess, since docs rarely give an average.",
+   "source": "https://developers.zoom.us/docs/distribute/published-apps/updating/",
+   "basis": "docs"
+  },
+  {
+   "q": "What do I need ready before I submit?",
+   "a": "The docs mention: \"After the user authorizes the app, Zoom redirects the user’s browser to the specified redirect uri and includes an authorization code.\"",
+   "source": "https://developers.zoom.us/docs/integrations/oauth/",
+   "basis": "docs"
+  },
+  {
+   "q": "Does it cost money?",
+   "a": "No fee was found in the docs read.",
+   "basis": "none"
+  },
+  {
+   "q": "Which permissions (scopes) do I ask for?",
+   "a": "Scope names found in the docs: marketplace_app:read:admin, marketplace_app:write:admin, marketplace_app:read, user:read:user, marketplace:read:app_request:admin. Ask for the fewest you need.",
+   "source": "https://developers.zoom.us/docs/api/marketplace/",
+   "basis": "docs"
+  },
+  {
+   "q": "Is there a test mode or a limit before approval?",
+   "a": "The docs say: \"Review time may take up to 5 business days.\"",
+   "source": "https://developers.zoom.us/docs/distribute/published-apps/updating/",
+   "basis": "docs"
+  }
+ ],
+ "actions_note": "Actions and triggers were picked out of the docs pages automatically. The meaning lines are rule-based wording, not written by hand. Not a complete list.",
+ "generated_at": "2026-12-07T12:01:40.029Z",
+ "took_seconds": 11.7,
+ "resolved": {
+  "via": "https://en.wikipedia.org/wiki/Zoom_Communications",
+  "url": "https://www.zoom.com/"
+ },
+ "difficulty": {
+  "level": 2,
+  "label": "Easy",
+  "meaning": "Self-serve setup. Review, if any, is optional or light.",
+  "reasons": [
+   "Docs mention review, verification or approval."
+  ],
+  "confidence": "high: 8 official page(s) and 0 community post(s) read automatically, not checked by hand"
+ },
+ "headline": "Easy. Docs mention review, verification or approval.",
+ "metrics": {
+  "setup_min": [
+   40,
+   90
+  ],
+  "setup_why": "Rule: 20 to 45 minutes to register an app and the OAuth flow, 40 to 90 if a review form is involved. A guess, nobody timed it.",
+  "effort_h": 2.5,
+  "effort_why": "0.5 h to create the app + 1 h for a privacy policy, terms and support page + 1 h for the review form and replying to reviewers. Each part is added only if the docs mention it.",
+  "level": 2,
+  "level_label": "Easy",
+  "approval": {
+   "p10": 7,
+   "p50": 7,
+   "p90": 7,
+   "basis": "docs",
+   "why": "Docs say: \"Review time may take up to 5 business days.\". Typical is the midpoint of the range found, a guess, since docs rarely give an average."
+  },
+  "review": true,
+  "review_sub": "Docs mention review before wide use",
+  "review_why": "Docs: \"If you had selected Activate my app immediately after it is approved , the updated app is available on the Marketplace immediately after it is approved.\"",
+  "free": true,
+  "cost_sub": "No fee found in the docs read",
+  "cost_why": "Searched the pages read for fees. Found none.",
+  "agent": 0.53,
+  "confidence": {
+   "label": "High",
+   "sub": "8 official pages, 0 community posts",
+   "why": "High: 6 or more official pages and at least one community post or live test. Medium: 3 or more official pages. Low: fewer."
+  }
+ },
+ "kpis": [
+  {
+   "id": "setup",
+   "label": "Setup time",
+   "value": "40 min–1.5 h",
+   "sub": "Your time to create the app and OAuth flow",
+   "tone": "blue",
+   "basis": "estimate",
+   "why": "Rule: 20 to 45 minutes to register an app and the OAuth flow, 40 to 90 if a review form is involved. A guess, nobody timed it."
+  },
+  {
+   "id": "wait",
+   "label": "Approval wait",
+   "value": "7 days typical",
+   "sub": "up to 7 days in the slow case",
+   "tone": "amber",
+   "basis": "docs",
+   "why": "Docs say: \"Review time may take up to 5 business days.\". Typical is the midpoint of the range found, a guess, since docs rarely give an average."
+  },
+  {
+   "id": "effort",
+   "label": "Your total effort",
+   "value": "2.5 h",
+   "sub": "Hands-on time incl. policy pages, forms and review prep",
+   "tone": "amber",
+   "basis": "estimate",
+   "why": "0.5 h to create the app + 1 h for a privacy policy, terms and support page + 1 h for the review form and replying to reviewers. Each part is added only if the docs mention it."
+  },
+  {
+   "id": "diff",
+   "label": "Difficulty",
+   "value": "2 of 5",
+   "sub": "Easy",
+   "tone": "green",
+   "basis": "estimate",
+   "why": "Rule-based score from what the docs say about review, gating and assessments."
+  },
+  {
+   "id": "review",
+   "label": "Review needed",
+   "value": "Yes",
+   "sub": "Docs mention review before wide use",
+   "tone": "amber",
+   "basis": "docs",
+   "why": "Docs: \"If you had selected Activate my app immediately after it is approved , the updated app is available on the Marketplace immediately after it is approved.\""
+  },
+  {
+   "id": "cost",
+   "label": "Cost",
+   "value": "Free",
+   "sub": "No fee found in the docs read",
+   "tone": "green",
+   "basis": "docs",
+   "why": "Searched the pages read for fees. Found none."
+  },
+  {
+   "id": "agent",
+   "label": "Agent can do",
+   "value": "53%",
+   "sub": "Share of the setup tasks an agent can handle",
+   "tone": "violet",
+   "basis": "estimate",
+   "why": "Counted from the task list below: which tasks an agent can do and which need you (sign-in, submit, pay)."
+  },
+  {
+   "id": "conf",
+   "label": "Confidence",
+   "value": "High",
+   "sub": "8 official pages, 0 community posts",
+   "tone": "green",
+   "basis": "estimate",
+   "why": "High: 6 or more official pages and at least one community post or live test. Medium: 3 or more official pages. Low: fewer."
+  }
+ ],
+ "tasks": [
+  {
+   "t": "Read the provider docs and re-check them before you submit",
+   "who": "agent",
+   "w": 1
+  },
+  {
+   "t": "Sign in to the developer account (identity, terms, MFA)",
+   "who": "you",
+   "w": 1
+  },
+  {
+   "t": "Create the app and copy the client ID and secret",
+   "who": "you",
+   "w": 1
+  },
+  {
+   "t": "Draft the app name, description, redirect URIs and scope list",
+   "who": "agent",
+   "w": 1
+  },
+  {
+   "t": "Probe the public authorize endpoint to confirm it is live",
+   "who": "agent",
+   "w": 0.5
+  },
+  {
+   "t": "Host a public privacy policy and support page on your domain",
+   "who": "you",
+   "w": 1
+  },
+  {
+   "t": "Draft the privacy policy and support page text",
+   "who": "agent",
+   "w": 1
+  },
+  {
+   "t": "Submit the app for review and answer reviewer email",
+   "who": "you",
+   "w": 1
+  },
+  {
+   "t": "Track review status and draft replies to reviewer questions",
+   "who": "agent",
+   "w": 1
+  }
+ ],
+ "time_and_effort": {
+  "setup": "40 to 90 minutes (my estimate).",
+  "approval": "Docs say: \"Review time may take up to 5 business days.\". Typical is the midpoint of the range found, a guess, since docs rarely give an average.",
+  "effort": "2.5 hours in total: 0.5 h to create the app + 1 h for a privacy policy, terms and support page + 1 h for the review form and replying to reviewers."
+ },
+ "steps": [
+  {
+   "text": "Login to the Zoom App Marketplace.",
+   "source": "https://developers.zoom.us/docs/distribute/published-apps/updating/"
+  },
+  {
+   "text": "Click Manage to open the Created Apps page and then select the app you want to update.",
+   "source": "https://developers.zoom.us/docs/distribute/published-apps/updating/"
+  },
+  {
+   "text": "Make your changes and then select App Submission in the left navigation pane.",
+   "source": "https://developers.zoom.us/docs/distribute/published-apps/updating/"
+  },
+  {
+   "text": "On the App Submission page complete any required fields.",
+   "source": "https://developers.zoom.us/docs/distribute/published-apps/updating/"
+  },
+  {
+   "text": "(recommended) For updates involving scope changes, subscribers will need to reauthorize your app once it's approved. Use the Release Notes for User section to explain what's changing, why reauthorization is needed, and how it improves their experience.",
+   "source": "https://developers.zoom.us/docs/distribute/published-apps/updating/"
+  },
+  {
+   "text": "Login to the Zoom App Marketplace as an admin, and click Manage.",
+   "source": "https://developers.zoom.us/docs/distribute/published-apps/updating/"
+  },
+  {
+   "text": "Under Admin App Management, click Notifications.",
+   "source": "https://developers.zoom.us/docs/distribute/published-apps/updating/"
+  },
+  {
+   "text": "Add emails to be notified, and click Save.",
+   "source": "https://developers.zoom.us/docs/distribute/published-apps/updating/"
+  }
+ ],
+ "evidence": [
+  {
+   "topic": "review",
+   "quote": "If you had selected Activate my app immediately after it is approved , the updated app is available on the Marketplace immediately after it is approved.",
+   "url": "https://developers.zoom.us/docs/distribute/published-apps/updating/",
+   "status": "source-quoted"
+  },
+  {
+   "topic": "review",
+   "quote": "If the refresh token expires, request a new device code, user code, and verification URI, then direct the user to the verification URI to restart the Device OAuth flow.",
+   "url": "https://developers.zoom.us/docs/integrations/oauth/",
+   "status": "source-quoted"
+  },
+  {
+   "topic": "review",
+   "quote": "The Marketplace webhooks allow developers to receive events related to their app in the marketplace.",
+   "url": "https://developers.zoom.us/docs/api/marketplace/events/",
+   "status": "source-quoted"
+  },
+  {
+   "topic": "time",
+   "quote": "Review time may take up to 5 business days.",
+   "url": "https://developers.zoom.us/docs/distribute/published-apps/updating/",
+   "status": "source-quoted"
+  },
+  {
+   "topic": "requirements",
+   "quote": "After the user authorizes the app, Zoom redirects the user’s browser to the specified redirect uri and includes an authorization code.",
+   "url": "https://developers.zoom.us/docs/integrations/oauth/",
+   "status": "source-quoted"
+  },
+  {
+   "topic": "requirements",
+   "quote": "Once you have the authorization code from the user in the redirect URI, request an access token by sending a POST request to https://zoom.us/oauth/token with a Basic Authorization header.",
+   "url": "https://developers.zoom.us/docs/integrations/oauth/",
+   "status": "source-quoted"
+  },
+  {
+   "topic": "limits",
+   "quote": "Review time may take up to 5 business days.",
+   "url": "https://developers.zoom.us/docs/distribute/published-apps/updating/",
+   "status": "source-quoted"
+  }
+ ],
+ "sources": [
+  "https://developers.zoom.us/docs/integrations/oauth/",
+  "https://developers.zoom.us/docs/integrations/oauth-scopes-overview/",
+  "https://developers.zoom.us/docs/distribute/published-apps/updating/",
+  "https://developers.zoom.us/docs/api/marketplace/events/",
+  "https://partner.zoom.com/",
+  "https://developers.zoom.us/docs/api/webhooks/",
+  "https://www.zoom.com/en/trust/legal-compliance/?cms_guid=false",
+  "https://developers.zoom.us/docs/api/marketplace/"
+ ],
+ "community": [],
+ "agent_can": [
+  "Read the provider docs and re-check them before you submit",
+  "Draft the app name, description, redirect URIs and scope list",
+  "Probe the public authorize endpoint to confirm it is live",
+  "Draft the privacy policy and support page text",
+  "Track review status and draft replies to reviewer questions"
+ ],
+ "you_do": [
+  "Sign in to the developer account (identity, terms, MFA)",
+  "Create the app and copy the client ID and secret",
+  "Host a public privacy policy and support page on your domain",
+  "Submit the app for review and answer reviewer email"
+ ],
+ "tested": [
+  {
+   "what": "Authorize endpoint https://zoom.us/oauth/authorize with a made-up client id",
+   "result": "rejects-unknown-client (HTTP 200). Endpoint is live and validates client ids. A real app is needed to go further.",
+   "date": "2026-12-07"
+  }
+ ],
+ "unverified": [
+  "What developers say about getting approved. I searched Stack Overflow, Hacker News and GitHub issues and found no posts about this app, so there is no real-world feedback behind the numbers here.",
+  "Exact screens and button names in the provider console. This guide is built by reading documentation text, not by logging in and clicking through the console, so screens may be named differently.",
+  "Pages outside the provider docs. A general web search was not run because no search key is set on this server, so blog posts and forum threads beyond Stack Overflow, Hacker News and GitHub issues were not read."
+ ]
+}
