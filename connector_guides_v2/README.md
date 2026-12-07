@@ -50,5 +50,5 @@ Not tested or known limits:
 - Docs that render only with JavaScript are missed. The guide then says "Unclear" (the live guides for some apps may do this).
 - Scopes, actions and triggers for generated guides are matched by pattern and are not complete.
 - Alternatives come from a built-in list of well-known apps per category, not live discovery.
-- Setup time, effort, typical wait and demand scores are estimates. No real OAuth app was created or submitted.
+- Setup time, effort, typical wait and demand scores are estimates.
 - "Ask this guide" is keyword lookup, not a language model.
