@@ -2,8 +2,24 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Logo from './Logo';
 
 const Meter = ({ l }) => <span className="meter" style={{ color: l <= 2 ? 'var(--g)' : l === 3 ? 'var(--y)' : 'var(--r)' }}>{[1, 2, 3, 4, 5].map(i => <i key={i} className={i <= l ? 'on' : ''} />)}</span>;
+// Plain-word tags worked out from each card's numbers. Colour: green good, amber watch, red slow or hard, violet agent.
+const tagsOf = g => {
+  const t = [];
+  if (g.setup != null && g.setup <= 30) t.push(['fast', 'Fast setup', 'green']);
+  if (g.setup != null && g.setup >= 90) t.push(['longsetup', 'Long setup', 'amber']);
+  if (g.level >= 1 && g.level <= 2) t.push(['easy', 'Easy', 'green']);
+  if (g.level >= 4) t.push(['hard', 'Hard approval', 'red']);
+  if (g.review === false) t.push(['norev', 'No review', 'green']);
+  if (g.review === true) t.push(['rev', 'Review needed', 'amber']);
+  if (g.review === true && g.wait != null && g.wait > 14) t.push(['slow', 'Slow approval', 'red']);
+  if (g.free === true) t.push(['free', 'Free', 'green']);
+  if (g.free === false) t.push(['paid', 'May cost', 'amber']);
+  if (g.agent != null && g.agent >= 0.7) t.push(['agent', 'Agent-friendly', 'violet']);
+  return t;
+};
 const FACETS = [
   ['cat', 'Category', null, (g, v) => g.category === v],
   ['auth', 'Auth type', null, (g, v) => g.auth_type === v],
@@ -20,6 +36,8 @@ export default function Library({ guides }) {
   const [f, setF] = useState({});
   const [sort, setSort] = useState('none');
   const [q, setQ] = useState('');
+  const [tags, setTags] = useState([]);
+  const toggleTag = id => setTags(x => (x.includes(id) ? x.filter(y => y !== id) : [...x, id]));
   const [busy, setBusy] = useState(false);
   const [log, setLog] = useState('');
   const router = useRouter();
@@ -28,6 +46,8 @@ export default function Library({ guides }) {
     auth: [...new Set(guides.map(g => g.auth_type))].sort().map(x => [x, x]),
   };
   let list = guides.filter(g => FACETS.every(([k, , , fn]) => !f[k] || fn(g, f[k])));
+  list = list.filter(g => tags.every(id => tagsOf(g).some(t => t[0] === id)));
+  const allTags = []; for (const g of guides) for (const t of tagsOf(g)) if (!allTags.some(a => a[0] === t[0])) allTags.push(t);
   const so = SORTS.find(x => x[0] === sort)[2];
   if (so) list = [...list].sort((a, b) => so(a) - so(b));
   const active = Object.values(f).filter(Boolean).length;
@@ -70,12 +90,17 @@ export default function Library({ guides }) {
     <div className="sel" role="group" aria-label="Filters">
       {FACETS.map(([k, label, o]) => <label key={k} className="small">{label}<br /><select value={f[k] || ''} onChange={e => setF(x => ({ ...x, [k]: e.target.value }))}><option value="">Any</option>{(o || opts[k]).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>)}
       <label className="small">Sort<br /><select value={sort} onChange={e => setSort(e.target.value)}>{SORTS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
-      {(active > 0 || sort !== 'none') && <button className="chip" onClick={() => { setF({}); setSort('none'); }}>Clear</button>}
+      {(active > 0 || sort !== 'none' || tags.length > 0) && <button className="chip" onClick={() => { setF({}); setSort('none'); setTags([]); }}>Clear</button>}
+    </div>
+    <div className="tagbar" role="group" aria-label="Quick filters">
+      <span className="small mut">Quick filters:</span>
+      {allTags.map(([id, label, tone]) => <button key={id} type="button" className={'qtag q-' + tone + (tags.includes(id) ? ' on' : '')} aria-pressed={tags.includes(id)} onClick={() => toggleTag(id)}>{label}</button>)}
     </div>
     <p className="small mut">{list.length} of {guides.length} guides. A guide with an unknown value for a filter is left out when you use that filter.</p>
     <div className="grid">{list.map(g => <Link key={g.slug} className="card" href={'/guide/' + g.slug}>
       <div><Meter l={g.level} /><span className={'pill l' + g.level}>{g.label}{g.level ? ` (${g.level}/5)` : ''}</span> <span className={'tag ' + (g.tier === 'A' ? 't-doc' : '')}>{g.tier === 'A' ? 'hand-checked' : 'auto'}</span></div>
-      <h3 style={{ marginTop: 8 }}>{g.name}</h3>
+      <div className="cardhead"><Logo domain={g.domain} name={g.name} size={48} /><h3>{g.name}</h3></div>
+      <div className="qtags">{tagsOf(g).map(([id, label, tone]) => <span key={id} role="button" tabIndex={0} title="Click to filter by this tag" className={'qtag q-' + tone + (tags.includes(id) ? ' on' : '')} onClick={e => { e.preventDefault(); e.stopPropagation(); toggleTag(id); }} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); toggleTag(id); } }}>{label}</span>)}</div>
       {g.priority != null && <div style={{ marginTop: 6 }}><span className="prio">Priority {g.priority}</span> <span className="small mut">demand {g.demand}/5{g.demand_known ? '' : ' (not rated)'} vs setup pain</span></div>}
       <div className="small mut">{g.category} · {g.auth_type}</div>
       <div className="small" style={{ marginTop: 6 }}><b>{g.setup != null ? g.setup + ' min setup' : 'setup unknown'}</b> · {fmtW(g.wait)} · {g.review === true ? 'review needed' : g.review === false ? 'no review' : 'review unclear'} · {g.free === true ? 'free' : g.free === false ? 'may cost' : 'cost unknown'}{g.agent != null ? ` · agent ${Math.round(g.agent * 100)}%` : ''}</div>
