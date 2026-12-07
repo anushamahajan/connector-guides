@@ -107,6 +107,6 @@ export default function GuideView({ g, share, openAll }) {
       <ul className="small">{g.sources.map((s, i) => <li key={i}><a href={s} target="_blank" rel="noopener">{s}</a></li>)}</ul>
     </Sec>
     <div className="unk" id="unknowns"><h3>Known unknowns</h3><p className="small mut">Things I could not find or check for this guide, and why. Treat each as open.</p><ul>{g.unverified.map((u, i) => <li key={i}>{u}</li>)}{!g.unverified.length && <li>Nothing flagged, but docs change. Re-check before you rely on this.</li>}</ul></div>
-    <p className="small mut">No real OAuth app was created or submitted for any guide.{share && ' This link holds the whole guide inside the URL; nothing is stored on a server.'}</p>
+    {share && <p className="small mut">This link holds the whole guide inside the URL; nothing is stored on a server.</p>}
   </>;
 }
