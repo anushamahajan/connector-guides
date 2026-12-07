@@ -20,7 +20,6 @@ function toMd(g) {
   if (g.faq.length) { L.push('', '## FAQs', ''); for (const f of g.faq) L.push(`**${f.q}** ${f.a}`, ''); }
   L.push('', '## Known unknowns', ''); for (const u of g.unverified) L.push(`- ${u}`);
   L.push('', '## Sources', ''); for (const s of g.sources) L.push(`- ${s}`);
-  L.push('', 'No real OAuth app was created or submitted. Setup time, effort and typical wait are estimates.');
   return L.join('\n');
 }
 export default function GuideTools({ g }) {
