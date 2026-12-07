@@ -1,5 +1,6 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 function toMd(g) {
   const L = [];
   L.push(`# ${g.name}: OAuth app setup guide`, '', `Checked: ${g.checked_at || 'unknown'} · ${g.tier === 'A' ? 'checked by hand' : 'generated live'}`, '');
@@ -23,6 +24,8 @@ function toMd(g) {
   return L.join('\n');
 }
 export default function GuideTools({ g }) {
+  const [slot, setSlot] = useState(null);
+  useEffect(() => { setSlot(document.getElementById('nav-slot')); }, []);
   const [open, setOpen] = useState(false); const [msg, setMsg] = useState(''); const [f, setF] = useState({ section: '', what: '', fix: '', source: '', contact: '' });
   const md = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([toMd(g)], { type: 'text/markdown' })); a.download = `${g.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-oauth-guide.md`; a.click(); };
   const pdf = () => { document.querySelectorAll('details').forEach(d => d.open = true); setTimeout(() => window.print(), 100); };
@@ -32,19 +35,20 @@ export default function GuideTools({ g }) {
     const d = await r.json(); setMsg(r.ok ? 'Thanks. Your report was received.' : d.error || 'Failed');
     if (r.ok) { setF({ section: '', what: '', fix: '', source: '', contact: '' }); }
   }
-  return <div className="gtools noprint">
-    <div className="bar">
-      <button className="chip" onClick={md}>Export Markdown</button>
-      <button className="chip" onClick={pdf}>Save as PDF</button>
-      <button className="chip warnbtn" onClick={() => setOpen(o => !o)}>Report wrong info</button>
-    </div>
-    {open && <form className="reportform" onSubmit={send}>
+  if (!slot) return null;
+  // Shown in the top bar, and only on guide pages (this component is only used there).
+  return createPortal(<>
+    <span className="navchecked noprint" title="Docs change, so re-check before you rely on this.">Last checked <b>{g.checked_at || 'unknown'}</b></span>
+    <button type="button" className="navbtn noprint" onClick={md}>Export Markdown</button>
+    <button type="button" className="navbtn noprint" onClick={pdf}>Save as PDF</button>
+    <button type="button" className="navbtn warn noprint" aria-expanded={open} onClick={() => setOpen(o => !o)}>Report wrong info</button>
+    {open && <form className="reportform reportpanel noprint" onSubmit={send}>
       <label className="small">Which part is wrong?<input value={f.section} onChange={e => setF({ ...f, section: e.target.value })} placeholder="e.g. Approval wait, Scopes" /></label>
       <label className="small">What is wrong? (required)<textarea required rows={3} value={f.what} onChange={e => setF({ ...f, what: e.target.value })} /></label>
       <label className="small">What is correct?<textarea rows={2} value={f.fix} onChange={e => setF({ ...f, fix: e.target.value })} /></label>
       <label className="small">Link to proof<input value={f.source} onChange={e => setF({ ...f, source: e.target.value })} placeholder="https://..." /></label>
       <label className="small">Your email, if you want a reply<input value={f.contact} onChange={e => setF({ ...f, contact: e.target.value })} /></label>
-      <button className="pri">Send report</button> {msg && <span className="small">{msg}</span>}
+      <button className="pri">Send report</button> <button type="button" className="chip" onClick={() => setOpen(false)}>Close</button> {msg && <span className="small">{msg}</span>}
     </form>}
-  </div>;
+  </>, slot);
 }
