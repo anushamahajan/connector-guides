@@ -31,7 +31,7 @@ export default function About() {
     <h3>Setup time</h3>
     <p>Your hands-on time to register the app and wire the login. Generated guides use 20 to 45 minutes when no review is found and 40 to 90 minutes when a review form is involved. Hand-checked guides use my own reading of the steps. It is an estimate.</p>
     <h3>Approval wait</h3>
-    <p>From the docs if they quote a time in days, weeks or months. If not, from a community report. If neither, "Not found". Typical is the midpoint of the range found (the geometric mean when both ends are known), and the slow case is the top of the range. Docs rarely give an average, so typical is a guess.</p>
+    <p>From the docs if they quote a time in days, weeks or months. If not, from a community report. If neither, "Not found". Typical is the middle of the time range found, and the slow case is the top of the range. Docs rarely give an average, so typical is a guess.</p>
     <h3>Your total effort</h3>
     <Code>{`effort (hours) = 0.5                         create the app
   + 1    if a privacy policy, terms or support page is required
@@ -52,7 +52,7 @@ level = min(5, score)
 If fewer than 3 documentation pages could be read, the level is "Unclear".`}</Code>
     <h3>Agent can do</h3>
     <Code>{`agent share = weight of tasks an agent can do / weight of all tasks
-Agent: read docs, draft names and descriptions, probe public endpoints, draft policy text, track review status.
+Agent: read docs, draft names and descriptions, test public login addresses, draft policy text, track review status.
 You: sign in (identity, terms, MFA), copy secrets, record the video, host pages, submit, pay.`}</Code>
     <h3>Confidence</h3>
     <p>High: 6 or more official pages and at least one community post or live test. Medium: 3 or more official pages. Low: fewer than 3.</p>
@@ -60,20 +60,15 @@ You: sign in (identity, terms, MFA), copy secrets, record the video, host pages,
     <p>Review is "Yes" when review language about publishing or verification appears in the docs. Cost is "May cost" when the docs mention a fee near words like review, assessment or listing. Both are found by matching sentences, so they can be wrong.</p>
 
     <h2>5. Route score (when a product has more than one way in)</h2>
-    <Code>{`Score = 100 x ( wT(1 - T/Tmax) + wE(1 - E/Emax) + wR(1 - R) + wC*C + wU*U + wK(1 - K) )
-Adjusted = Score - 0.3 x (1 - confidence) x 100
-T time to live, E effort, R risk of rejection, C feature coverage, U user reach, K ongoing cost.
-Tmax and Emax are the worst values among the routes shown.
-Presets (fastest, cheapest, widest reach, safest) change the weights w.`}</Code>
-    <p>The weights and the 0.3 penalty are starting values, not measured.</p>
+    <p>Some products offer more than one way in. Each way gets a score out of 100. It rewards a short time until you are live, little effort, a low chance of being turned down, more features, more users reachable and a low ongoing cost. Then it takes points off when I am less sure of the facts. The buttons (fastest, cheapest, widest reach, safest) change how much each of those counts.</p>
+    <p>How much each one counts, and the penalty for low confidence, are starting values I chose. They are not measured.</p>
 
     <h2>6. Alternatives and comparison</h2>
     <p>The list of similar apps comes from a built-in set of well-known apps per category (video meetings, team chat, project management, code hosting and so on). It is curated by hand, not discovered live, because free web search is not reliable. Clicking an alternative runs the same live research on that app and adds a column to the table. Hand-checked apps reuse their stored guide. The best value in each row is highlighted.</p>
 
     <h2>7. Library priority score</h2>
-    <Code>{`pain     = 0.6 x (difficulty - 1)/4 + 0.4 x min(typical wait in days, 30)/30
-priority = 100 x ( 0.5 x demand/5 + 0.5 x (1 - pain) )`}</Code>
-    <p>Demand (1 to 5) is my estimate of how often teams ask for that connector. It is not measured, and apps I have not rated get 3. A high priority means high demand and low setup pain.</p>
+    <p>The priority score is out of 100. Half of it comes from demand and half from how painless the setup is. Setup pain goes up when the difficulty is higher and when the typical approval wait is longer (waits count up to 30 days).</p>
+    <p>Demand (1 to 5) is my estimate of how often teams ask for that connector. It is not measured, and apps I have not rated get 3. A high priority means many teams want it and setup is not painful.</p>
 
     <h2>8. Reporting wrong information</h2>
     <p>Every guide shows when it was last checked and has a "Report wrong info" form. Reports go to the server log, and to a webhook if the site owner sets one. Nothing is changed automatically; a person reads the report and fixes the guide.</p>
